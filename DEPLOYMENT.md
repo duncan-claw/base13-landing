@@ -7,9 +7,39 @@
 - Pages source: `main` branch, repository root
 - Canonical domain: `base13.ai`
 - Contact form backend: `https://postie.duncanclaw.ai/submissions`
-- Contact recipient: `mark@gr8ful.dev`
+- Contact recipient: `mark@base13.ai` (changed from `mark@gr8ful.dev` on 2026-10-10; an
+  autoforward rule on the mailbox copies enquiries on if wanted). Postie allows one
+  recipient per site.
 
 ## Primary domain DNS
+
+Registrar: GoDaddy (expires 2028-06-28). DNS host: **Cloudflare** (Free plan), migrated 2026-10-10.
+
+- Cloudflare nameservers: `amir.ns.cloudflare.com`, `carol.ns.cloudflare.com`
+- Cloudflare zone id: `7ba155cd2ba35910dbef29d7323b6ca1`
+- All records are DNS-only (grey cloud); proxying is a possible later phase.
+- GitHub Pages issues the TLS certificate (Let's Encrypt); keep records grey so renewal keeps working.
+- Cloudflare serves its own Universal SSL CAA set in addition to our `0 issue "letsencrypt.org"` record.
+
+Records in the Cloudflare zone:
+
+| Type | Name | Content |
+|---|---|---|
+| A x4 | `@` | GitHub Pages (below) |
+| AAAA x4 | `@` | GitHub Pages IPv6 (below) |
+| CAA | `@` | `0 issue "letsencrypt.org"` |
+| CNAME | `www` | `duncan-claw.github.io` |
+| MX | `@` | `1 smtp.google.com` (Google Workspace) |
+| TXT | `@` | SPF `v=spf1 include:_spf.google.com include:secureserver.net ~all` |
+| TXT | `@` | `google-site-verification=...` |
+| TXT | `_dmarc` | `v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;` |
+| TXT | `google._domainkey` | Google DKIM key (a TXT record, not a CNAME) |
+
+The GoDaddy-only `_domainconnect` CNAME was intentionally not carried over.
+
+Cloudflare's auto-scan found no records on zone creation, so records were added by hand
+and verified with `dig` against both Cloudflare nameservers. Long DKIM TXT values must be
+entered with no stray whitespace between the two 255-character strings.
 
 Set `base13.ai` DNS at the registrar/DNS host to GitHub Pages.
 
@@ -22,7 +52,7 @@ A records for apex `base13.ai`:
 @  A  185.199.111.153
 ```
 
-Optional IPv6 records:
+IPv6 records (added in the Cloudflare zone):
 
 ```text
 @  AAAA  2606:50c0:8000::153
@@ -37,8 +67,6 @@ Optional IPv6 records:
 www  CNAME  duncan-claw.github.io
 ```
 
-Remove the current GoDaddy parking A records before adding the GitHub Pages A records.
-
 ## Redirect domains
 
 Redirect these domains permanently to `https://base13.ai`:
@@ -47,25 +75,36 @@ Redirect these domains permanently to `https://base13.ai`:
 - `base13.io`
 - `base13.com.au`
 - `www.base13.ai`
-- optionally all `www` variants for the redirect domains
+- the `www` variants of the redirect domains
 
-Preferred implementation if/when Cloudflare access is available:
+**Current implementation (verified 2026-10-10): GoDaddy domain forwarding, DNS stays at GoDaddy.**
 
-1. Move all four zones to Cloudflare nameservers.
-2. Host `base13.ai` with Cloudflare Pages or keep GitHub Pages and proxy/redirect through Cloudflare.
-3. Add bulk redirects/page rules from the secondary domains to `https://base13.ai/$1`.
+- `base13.co`, `base13.io`, `base13.com.au`: http and https both return `301 -> https://base13.ai/`
+  with GoDaddy-issued certificates (valid to 2027-01-14).
+- `www.base13.co` and `www.base13.io` redirect the same way.
+- `www.base13.com.au` was missing; a `www` CNAME to `base13.com.au` was added 2026-10-10.
+  HTTP redirects; HTTPS was still waiting for GoDaddy to issue a certificate for that
+  hostname at the time of writing. Re-check with `curl -I https://www.base13.com.au/`.
+- Forwarding is root-only: deep paths such as `base13.co/about` return 404 rather than
+  redirecting to `base13.ai/about`. Acceptable while the site is a single page.
+- These domains send no mail. Optional hardening: TXT `v=spf1 -all` on each, plus
+  `_dmarc` `v=DMARC1; p=reject;`.
 
-If staying at GoDaddy DNS, use GoDaddy domain forwarding for the secondary domains if HTTPS forwarding is supported cleanly.
+Decision: do not move these three to Cloudflare for now. Revisit only if path-preserving
+redirects are needed (Cloudflare Bulk Redirects to `https://base13.ai/$1`, each zone
+needing its own NS flip and proxied records).
 
 ## Postie allowed origins
 
-Postie Website is currently configured for:
+Postie Website 5 ("BASE13") has these allowed origins configured:
 
-- `https://base13.ai`
-- `http://base13.ai`
 - `https://www.base13.ai`
+- `https://duncan-claw.github.io`
 - `http://localhost:4173`
 - `http://127.0.0.1:4173`
+
+Postie also always allows `https://<domain>` and `http://<domain>` from the Website's own
+domain (`base13.ai`), so the apex works without being listed.
 
 If a secondary domain ever serves the form directly rather than redirecting first, add that origin to Postie before launch.
 
@@ -88,3 +127,14 @@ After DNS propagates:
 - `http://base13.ai/` redirects to HTTPS.
 - `https://www.base13.ai/` redirects to `https://base13.ai/`.
 - Live-origin Postie honeypot smoke test returned HTTP 200.
+
+## Live status — 2026-10-10
+
+- DNS moved from GoDaddy to Cloudflare (nameservers `amir`/`carol.ns.cloudflare.com`);
+  `.ai` registry publishes the new delegation, public resolvers following as their cache
+  (TTL 3600s) expires.
+- Site, HTTPS, http->https and `www` -> apex redirects verified before and after.
+- Postie accepts submissions from the live origin and delivers via Mailtrap
+  (`live.smtp.mailtrap.io`, sender `postie@duncanclaw.ai`). A test to `mark@base13.ai`
+  was received.
+- Postie runs on the zenbook behind a Cloudflare Tunnel (moved 2026-09-27).
