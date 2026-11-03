@@ -33,6 +33,25 @@
   .b13l input:focus,.b13l textarea:focus{border-color:#0b0b0c!important;box-shadow:0 0 0 4px rgba(46,93,168,.08)}
   .b13l input,.b13l textarea{transition:border-color .2s ease,box-shadow .2s ease}
   .b13l [hidden]{display:none!important}
+  /* Marvin voice assistant launcher and dialog */
+  .marvin-open{display:inline-flex;align-items:center;gap:9px;background:#fff;color:#0b0b0c;border:1px solid rgba(17,17,17,.16);padding:16px 24px;border-radius:999px;font-weight:600;font-size:16px;cursor:pointer}
+  .marvin-open:hover{border-color:#0b0b0c;transform:translateY(-2px)}
+  .marvin-open:focus-visible,.marvin-close:focus-visible{outline:3px solid #2e5da8;outline-offset:3px}
+  .marvin-dot{width:8px;height:8px;border-radius:50%;background:#3a9b5d;box-shadow:0 0 0 4px rgba(58,155,93,.14)}
+  .marvin-mascot{cursor:pointer}
+  html.marvin-is-open{overflow:hidden}
+  .marvin-dialog{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;width:min(560px,calc(100vw - 24px));height:min(820px,calc(100dvh - 24px));max-width:none;max-height:none;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#0b0b0c;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .marvin-dialog[open]{display:flex;flex-direction:column;gap:12px}
+  .marvin-dialog::backdrop{background:rgba(11,11,12,.72)}
+  .marvin-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .marvin-heading h2{margin:0;font-size:clamp(20px,4vw,26px);font-weight:800;letter-spacing:-.02em}
+  .marvin-close{flex-shrink:0;min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  .marvin-close:hover{background:rgba(255,255,255,.08)}
+  .marvin-dialog p{margin:0;color:#b9bac0;font-size:14px;line-height:1.5}
+  .marvin-frame{flex:1;min-height:180px}
+  .marvin-frame iframe{display:block;width:100%;height:100%;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:#0b1020}
+  .marvin-fallback a{color:#fff;text-decoration:underline}
+  @media (max-width:520px){.marvin-dialog{padding:12px;gap:10px;border-radius:16px}}
   .b13l-track{cursor:grab;user-select:none;-webkit-user-select:none}
   .b13l-track.is-dragging{cursor:grabbing;scroll-snap-type:none!important}
   @media (max-width: 1060px){
@@ -115,7 +134,7 @@
       <p style="font-size:18.5px;line-height:1.62;color:#56575b;max-width:520px;margin:0 0 34px;text-wrap:pretty">BASE13 connects your systems, knowledge and workflows into a single operating system — so your organisation moves faster and makes better decisions.</p>
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:30px">
         <a href="#enquiry" style="display:inline-flex;align-items:center;gap:9px;background:#0b0b0c;color:#fff;padding:16px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none" style-hover="background:#262629;transform:translateY(-2px)">Book a Call <span style="font-size:18px;line-height:0">&rarr;</span></a>
-        <a href="#whatwedo" style="display:inline-flex;align-items:center;gap:9px;background:#fff;color:#0b0b0c;border:1px solid rgba(17,17,17,.16);padding:16px 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none" style-hover="border-color:#0b0b0c;transform:translateY(-2px)">Learn More</a>
+        <button class="marvin-open" type="button" aria-haspopup="dialog" aria-controls="marvin-dialog"><span class="marvin-dot" aria-hidden="true"></span>Talk to Marvin</button>
       </div>
     </div>
 
@@ -131,7 +150,7 @@
       <span style="position:absolute;bottom:30%;left:11%;font-size:15px;color:#dea61e;animation:b13Spark 4.2s ease-in-out .6s infinite">&#10022;</span>
       <!-- mascot -->
       <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center">
-        <img src="assets/marvin.png" alt="BASE13 mascot 13 waving" style="width:268px;height:auto;display:block;animation:b13Float 5.5s ease-in-out infinite;cursor:pointer;transition:transform .3s ease" style-hover="transform:scale(1.04) rotate(1deg)">
+        <img class="marvin-mascot" src="assets/marvin.png" alt="Marvin, the BASE13 mascot, waving" title="Talk to Marvin" style="width:268px;height:auto;display:block;animation:b13Float 5.5s ease-in-out infinite;cursor:pointer;transition:transform .3s ease" style-hover="transform:scale(1.04) rotate(1deg)">
         <div style="width:170px;height:24px;margin-top:-8px;border-radius:50%;background:radial-gradient(ellipse, rgba(17,17,17,.16), transparent 70%);animation:b13Pulse 5.5s ease-in-out infinite"></div>
       </div>
     </div>
@@ -368,6 +387,8 @@
           <div style="display:flex;align-items:center;gap:12px;font-size:15px;color:#0b0b0c"><span style="width:22px;height:22px;border-radius:50%;background:#e9f5ec;color:#3a9b5d;display:flex;align-items:center;justify-content:center;font-size:12px">&#10003;</span>No hard sell, ever</div>
           <div style="display:flex;align-items:center;gap:12px;font-size:15px;color:#0b0b0c"><span style="width:22px;height:22px;border-radius:50%;background:#e9f5ec;color:#3a9b5d;display:flex;align-items:center;justify-content:center;font-size:12px">&#10003;</span>Don't panic &mdash; we've got this</div>
         </div>
+        <p style="font-size:15px;color:#56575b;margin:0 0 14px">Rather talk it through? Marvin, our AI assistant, is ready now.</p>
+        <button class="marvin-open" type="button" aria-haspopup="dialog" aria-controls="marvin-dialog" style="display:flex;width:fit-content;margin-bottom:28px"><span class="marvin-dot" aria-hidden="true"></span>Talk to Marvin</button>
         <img src="assets/marvin.png" alt="BASE13 mascot waving hello" style="width:150px;height:auto;animation:b13Float 5.5s ease-in-out infinite">
       </div>
 
@@ -551,5 +572,55 @@
 })();
 </script>
 
+<dialog class="marvin-dialog" id="marvin-dialog" aria-labelledby="marvin-title" aria-describedby="marvin-help">
+  <div class="marvin-heading">
+    <h2 id="marvin-title">Talk to Marvin</h2>
+    <button class="marvin-close" type="button" autofocus aria-label="Close and hang up">Close &times;</button>
+  </div>
+  <p id="marvin-help">Mic on, speak naturally. Close this window any time to hang up.</p>
+  <div class="marvin-frame"></div>
+  <p class="marvin-fallback">Trouble connecting? <a class="marvin-newtab" href="https://voice.base13.ai/" target="_blank" rel="noopener noreferrer">Open Marvin in a new tab</a> or <a href="#enquiry">send us a message</a>.</p>
+</dialog>
+
+<script>
+(() => {
+  const dialog = document.getElementById('marvin-dialog');
+  const container = dialog.querySelector('.marvin-frame');
+  // The live site talks to live Marvin; any other host (local preview) uses staging Marvin.
+  const live = location.hostname === 'base13.ai' || location.hostname === 'www.base13.ai';
+  const voiceOrigin = live ? 'https://voice.base13.ai' : 'https://base13-marvin-staging.mrichards-9cc.workers.dev';
+  const voiceUrl = voiceOrigin + '/';
+  let opener = null;
+  dialog.querySelector('.marvin-newtab').href = voiceUrl;
+  const open = (event) => {
+    opener = event.currentTarget;
+    const frame = document.createElement('iframe');
+    frame.src = voiceUrl;
+    frame.title = 'Marvin, BASE13 voice assistant';
+    frame.allow = 'microphone ' + voiceOrigin + '; autoplay ' + voiceOrigin;
+    dialog.showModal();
+    document.documentElement.classList.add('marvin-is-open');
+    container.appendChild(frame);
+  };
+  document.querySelectorAll('.marvin-open, .marvin-mascot').forEach((el) => el.addEventListener('click', open));
+  dialog.querySelector('.marvin-close').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.marvin-fallback a[href="#enquiry"]').addEventListener('click', () => dialog.close());
+  window.addEventListener('message', (event) => {
+    const frame = container.querySelector('iframe');
+    if (!dialog.open || !frame || event.origin !== voiceOrigin || event.source !== frame.contentWindow) return;
+    if (event.data && typeof event.data === 'object' && event.data.type === 'marvin:close') dialog.close();
+  });
+  dialog.addEventListener('click', (event) => {
+    const b = dialog.getBoundingClientRect();
+    if (event.target === dialog && (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom)) dialog.close();
+  });
+  // Closing removes the iframe, which ends the call and releases the microphone.
+  dialog.addEventListener('close', () => {
+    container.replaceChildren();
+    document.documentElement.classList.remove('marvin-is-open');
+    opener?.focus({ preventScroll: true });
+  });
+})();
+</script>
 </body>
 </html>
