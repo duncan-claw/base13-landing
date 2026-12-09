@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /story-4h8k2q7/
+
+Sitemap: https://base13.ai/sitemap.xml

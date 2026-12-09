@@ -1,0 +1,30 @@
+# Base13
+
+> Base13 (BASE13 Pty Ltd, ABN 32 704 054 339) is a three-person Australian team of Claude AI experts based on the Surf Coast, Victoria. We audit how a business runs, map out where AI fits, then build, roll out and support a Claude set-up the whole team uses.
+
+## What we do
+
+- Pre-flight Audit ($750, fixed fee): a session where we learn your systems, tools and processes and find where AI will make the biggest difference.
+- Flight Plan: a plain-English implementation plan with priorities, timeline and cost, included with the audit.
+- Launch: workspace, connectors, skills and agents built and rolled out, plus workshops for staff and leadership.
+- Mission Control ($1,000 a month): ongoing support with regular Systems Checks, so everything keeps running, stays secure and improves as Claude improves.
+
+## Who we work with
+
+Established small and mid-sized businesses in Geelong, Melbourne, the Surf Coast and regional Victoria (including Ballarat and Bendigo) whose people already use AI, but not the same way, or whose first AI build stalled before daily use.
+
+## Models
+
+Claude first, not Claude only. We specialise in Claude by Anthropic and also build with other models and agent frameworks, including open-source ones that run on your own hardware. Base13 is an independent consultancy.
+
+## Team
+
+- Isaak Dury, AI Strategy
+- Mark Richards, AI Engineering
+- Lauren Ford, Client Success
+
+## Links
+
+- Home: https://base13.ai/
+- FAQ: https://base13.ai/#faq
+- Book a call: https://base13.ai/#book
