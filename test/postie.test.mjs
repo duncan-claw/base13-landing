@@ -9,13 +9,15 @@ test('live entry point imports the Postie adapter', async () => {
   const page = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(page, /src="\/static\/motion-postie-v1\.js"/);
   const entry = await readFile(new URL('../static/motion-postie-v1.js', import.meta.url), 'utf8');
+  assert.match(page, /name="phone"/);
+  assert.match(entry, /phone:String/);
   assert.match(entry, /from"\.\/postie-leads-v1\.js"/);
 });
 
 test('maps the form to Postie, preserving message and honeypot or filling the default', async (t) => {
   const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('{"ok":true}'));
   await sendLead({ ...lead, message: '  ' });
-  await sendLead({ ...lead, message: ' Please call ', nickname: 'bot' });
+  await sendLead({ ...lead, phone: ' 0400 000 000 ', message: ' Please call ', nickname: 'bot' });
   const [url, request] = fetch.mock.calls[0].arguments;
   assert.equal(url, 'https://postie.duncanclaw.ai/submissions');
   assert.equal(request.method, 'POST');
@@ -25,7 +27,7 @@ test('maps the form to Postie, preserving message and honeypot or filling the de
     name: lead.company, email: lead.email, message: 'Pre-flight Audit enquiry', nickname: '',
   });
   assert.deepEqual(JSON.parse(fetch.mock.calls[1].arguments[1].body), {
-    name: lead.company, email: lead.email, message: 'Please call', nickname: 'bot',
+    name: lead.company, email: lead.email, message: 'Phone: 0400 000 000\n\nPlease call', nickname: 'bot',
   });
 });
 
