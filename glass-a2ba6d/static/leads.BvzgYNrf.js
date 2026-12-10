@@ -1,1 +1,0 @@
-async function t(r){const l=[null,null].filter(e=>e!==null);if(!l.length)throw new Error("No lead endpoint configured (set PUBLIC_LEADS_ENDPOINT)");const o=await Promise.allSettled(l);if(o.forEach(e=>e.status==="rejected"&&console.error("BASE13 lead delivery failed",e.reason)),!o.some(e=>e.status==="fulfilled"))throw new Error("Lead was not delivered")}export{t as s};
