@@ -17,8 +17,15 @@ Registrar: GoDaddy (expires 2028-06-28). DNS host: **Cloudflare** (Free plan), m
 
 - Cloudflare nameservers: `amir.ns.cloudflare.com`, `carol.ns.cloudflare.com`
 - Cloudflare zone id: `7ba155cd2ba35910dbef29d7323b6ca1`
-- All records are DNS-only (grey cloud); proxying is a possible later phase.
-- GitHub Pages issues the TLS certificate (Let's Encrypt); keep records grey so renewal keeps working.
+- Apex `A`/`AAAA` and `www` are **proxied** (orange cloud) since 2026-12-16, so the Cloudflare Worker
+  `base13-agent-edge` (routes `base13.ai/*`, `www.base13.ai/*`) runs in front of GitHub Pages. It adds a
+  Markdown version of each page for AI agents (`/index.md` or `Accept: text/markdown`), the matching
+  `<link rel="alternate">`/`Link`/`Vary` headers, and a `Content-Signal` line in `robots.txt`. Nothing in this
+  repo changes; the Markdown is converted from the live HTML. Source: `tools/agent-edge/` in
+  duncan-claw/openclaw-agent-workspace. Other records remain DNS-only.
+- Cloudflare serves the visitor certificate (Universal SSL, `base13.ai` + `*.base13.ai`); SSL mode is **Full**,
+  so GitHub's origin certificate keeps working even if its renewal lapses behind the proxy.
+- Rollback: set the apex `A`/`AAAA` and `www` records back to DNS-only and delete the two Worker routes.
 - Cloudflare serves its own Universal SSL CAA set in addition to our `0 issue "letsencrypt.org"` record.
 
 Records in the Cloudflare zone:
